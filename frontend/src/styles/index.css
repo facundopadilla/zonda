@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark body {
+    @apply bg-dusk text-dusk-ink;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: theme("fontFamily.display");
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Tabular numerics for counters and timers */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.25);
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Leaflet integration ---------- */
+.leaflet-container {
+  background: #dfe3e6;
+  font-family: theme("fontFamily.sans");
+}
+
+/* Satellite basemap is exempt: inverting real imagery would wreck its
+   colors, so the filter only targets the street (OSM) tile pane. */
+html.dark .leaflet-container:not(.basemap-satellite) .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.92) saturate(0.85);
+}
+
+html.dark .leaflet-container {
+  background: #14171c;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(4px);
+}
+
+html.dark .leaflet-control-attribution {
+  background: rgba(20, 23, 28, 0.7) !important;
+  color: #b4afa6 !important;
+}
+html.dark .leaflet-control-attribution a {
+  color: #ede9e2 !important;
+}
+
+@media (pointer: coarse) {
+  .leaflet-control-zoom {
+    display: none !important;
+  }
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.leaflet-control-zoom a {
+  background: #fff !important;
+  color: #241e19 !important;
+}
+
+html.dark .leaflet-control-zoom a {
+  background: #1c2028 !important;
+  color: #ede9e2 !important;
+}
+
+/* Marker DivIcon */
+.zonda-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-size: 17px;
+  line-height: 1;
+}
+
+html.dark .zonda-marker {
+  border-color: #1c2028;
+}
+
+/* POI DivIcon — rounded square to visually distinguish from round report markers */
+.zonda-poi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff;
+  border: 2px solid var(--poi-ring);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-size: 15px;
+  line-height: 1;
+}
+
+html.dark .zonda-poi {
+  background: #1c2028;
+}
+
+.zonda-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(28, 32, 40, 0.85);
+  color: #ede9e2;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.zonda-user-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+}
+
+.zonda-pin-drop {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up, .animate-toast-in {
+    animation: none;
+  }
+  .animate-pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+  .leaflet-fade-anim .leaflet-tile, .leaflet-zoom-anim .leaflet-zoom-animated {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zonda — Reportá. Alertá. Ayudá.</title>
+    <meta name="description" content="Reportá incendios y emergencias en Salta en segundos. Bomberos, Defensa Civil y vecinos ven todo en un mapa en vivo." />
+
+    <meta property="og:title" content="Zonda — Reportá. Alertá. Ayudá." />
+    <meta property="og:description" content="Reportá incendios y emergencias en Salta en segundos. Bomberos, Defensa Civil y vecinos ven todo en un mapa en vivo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF7F2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171C" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+    <!-- Leaflet requests tiles from the a/b/c subdomains (see MapView.tsx),
+         never the bare host, so preconnect to the subdomains actually used. -->
+    <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://b.tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://c.tile.openstreetmap.org" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
