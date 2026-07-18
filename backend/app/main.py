@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.database import get_db, init_db
-from app.routers import admin, firms, geocode, meta, pois, reports
+from app.routers import admin, firms, geocode, meta, pois, push, reports
 from app.security import enforce_rate_limit, get_client_ip
 from app.seed import run_seed
 
@@ -94,6 +94,7 @@ def create_app() -> FastAPI:
     app.include_router(geocode.router, prefix="/api")
     app.include_router(firms.router, prefix="/api")
     app.include_router(pois.router, prefix="/api")
+    app.include_router(push.router, prefix="/api")
 
     return app
 
