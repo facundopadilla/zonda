@@ -1,0 +1,45 @@
+# --- Node / frontend ---------------------------------------------------
+node_modules/
+dist/
+.vite/
+*.local
+
+# --- Python / backend ----------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Runtime data (SQLite db, uploaded photos) ---------------------------
+data/
+backend/data/
+
+# --- Env / secrets ---------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Backups -------------------------------------------------------------
+deploy/backups/
+backups/
+
+# --- OS / editor ---------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Test / coverage ------------------------------------------------------
+coverage/
+.coverage
+htmlcov/
+
+# --- Local tooling state ---------------------------------------------------
+.atl/
+.impeccable/
