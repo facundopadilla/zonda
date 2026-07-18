@@ -1,0 +1,39 @@
+# Zonda backend — systemd unit
+#
+# Install:
+#   sudo cp deploy/zonda.service /etc/systemd/system/zonda.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now zonda
+#
+# Expects:
+#   - system user "zonda" (create with: sudo useradd -r -s /usr/sbin/nologin zonda)
+#   - app deployed at /opt/zonda/backend with a .venv and .env file already in place
+#   - /opt/zonda/backend/data (SQLite db + uploads) writable by the zonda user
+
+[Unit]
+Description=Zonda backend (FastAPI/uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=zonda
+Group=zonda
+WorkingDirectory=/opt/zonda/backend
+# Set here (not just .env) so production secret validation still fires even
+# if /opt/zonda/backend/.env is missing or misconfigured.
+Environment=ZONDA_ENV=production
+EnvironmentFile=/opt/zonda/backend/.env
+ExecStart=/opt/zonda/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=3
+
+# --- Hardening ---------------------------------------------------------
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+# SQLite db + uploaded photos live here — everything else stays read-only.
+ReadWritePaths=/opt/zonda/backend/data
+
+[Install]
+WantedBy=multi-user.target
